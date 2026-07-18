@@ -1,0 +1,6 @@
+{
+  "name": "Formula Bharat Racing Platform",
+  "description": "Real-time telemetry monitoring, advanced race analytics, and an AI Race Engineer powered by Gemini for the Formula Bharat Racing Intelligence System.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
