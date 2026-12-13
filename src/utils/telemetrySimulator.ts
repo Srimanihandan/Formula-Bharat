@@ -1,4 +1,4 @@
-import { TelemetryState } from "../types";
+import type { TelemetryState } from "../types";
 
 // SVG Coordinates of Kari Motor Speedway layout scaled to fit a 500x300 viewBox
 export const TRACK_PATH = [
@@ -176,19 +176,20 @@ export function simulateNextTick(
   prev: TelemetryState,
   speedFactor: number = 0.2 // control how fast the car moves
 ): TelemetryState {
-  if (!prev.isLive) {
+  if (!prev.isLive || speedFactor === 0) {
     return prev;
   }
 
   // 1. Advance track position
   // Car speed determines how fast percentage advances
   const deltaPercentage = (prev.speed / 160) * speedFactor;
-  let nextPercentage = prev.trackPercentage + deltaPercentage;
+  // Resolve the lap and sector using the same precision the UI receives.
+  let nextPercentage = Number((prev.trackPercentage + deltaPercentage).toFixed(2));
   let nextLap = prev.lap;
-  let sectorCrossed = false;
+  const crossedFinish = nextPercentage >= 100;
 
-  if (nextPercentage >= 100) {
-    nextPercentage = 0;
+  if (crossedFinish) {
+    nextPercentage = Number((nextPercentage - 100).toFixed(2));
     nextLap = prev.lap + 1;
     if (nextLap > prev.totalLaps) {
       nextLap = 1; // loop sessions
@@ -211,7 +212,6 @@ export function simulateNextTick(
   const currentSector = physics.sector;
 
   if (prevSector !== currentSector) {
-    sectorCrossed = true;
     if (prevSector === 1 && currentSector === 2) {
       // Crossed S1. Generate a realistic sector time near best
       const s1Base = 22.1;
@@ -224,7 +224,7 @@ export function simulateNextTick(
   }
 
   // Crossing S3 / Lap boundary
-  if (nextPercentage === 0 || (prevSector === 3 && currentSector === 1 && sectorCrossed)) {
+  if (crossedFinish) {
     const s3Base = 16.5;
     nextS3Time = (s3Base + (Math.random() - 0.5) * 0.5).toFixed(3);
 
