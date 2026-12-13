@@ -25,6 +25,8 @@ The simulation runs without an API key. To try the optional chat feature, set `G
 
 ## Verification
 
+[GitHub Actions](https://github.com/Srimanihandan/Formula-Bharat/actions/workflows/verify.yml) builds the dashboard, launches the compiled Express server and checks `/api/health`. A [Chrome test](tests/browser.cjs) pauses the simulator, changes playback speed and resumes the lap.
+
 Run `npm test` to check the [simulator](tests/telemetry.test.mjs) without installing the dashboard. The tests cover pausing, sector boundaries, lap timing, battery limits and a complete simulated session. One regression test catches a rounding error that could display a new sector's position with the previous sector's number.
 
 Run `node scripts/benchmark.mjs` to repeat the [CPU benchmark](scripts/benchmark.mjs). After 5,000 warm-up steps, the script measures seven runs of 25,000 updates. On Linux x64 with Node.js 24.24.0, each run crossed the finish line 28 times. The median time was **38.66 ms per 25,000 updates**. Results vary by machine. This measures the simulation loop alone and excludes rendering, networking and hardware sensors.
