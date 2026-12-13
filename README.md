@@ -1,20 +1,28 @@
-<div align="center">
-<img width="1200" height="475" alt="GHBanner" src="https://ai.google.dev/static/site-assets/images/share-ais-513315318.png" />
-</div>
+# Formula Bharat telemetry simulator
 
-# Run and deploy your AI Studio app
+A motorsport dashboard for exploring a simulated lap. Pause the car at a corner and compare its position with throttle, brake pressure, engine speed and sector times.
 
-This contains everything you need to run your app locally.
+**React · TypeScript · Express · Vite**
 
-View your app in AI Studio: https://ai.studio/apps/83c55c13-015a-4c2b-a97c-a7aea09d90d7
+## Follow one lap through the code
 
-## Run Locally
+1. [The simulator](src/utils/telemetrySimulator.ts) generates the next telemetry sample and maps lap progress to track coordinates.
+2. [The React app](src/App.tsx) drives the simulation clock, keeps the latest sample and handles pause, reset and speed changes.
+3. [The track map](src/components/TrackMap.tsx) and [telemetry panel](src/components/LiveTelemetry.tsx) display the same sample. The driver, tire and vehicle panels provide additional views of the lap.
 
-**Prerequisites:**  Node.js
+## Run locally
 
+Use Node.js 22.12 or later and npm. Run these commands from the repository root.
 
-1. Install dependencies:
-   `npm install`
-2. Set the `GEMINI_API_KEY` in [.env.local](.env.local) to your Gemini API key
-3. Run the app:
-   `npm run dev`
+```sh
+npm install
+npm run dev
+```
+
+Open [the dashboard](http://localhost:3000). The Express server also serves [a health check](http://localhost:3000/api/health). A good first check is to pause the simulation, change the speed and resume. Watch the marker and the telemetry readings advance together.
+
+The simulation runs without an API key. To try the optional chat feature, set `GEMINI_API_KEY` in a local `.env` file and restart the server. [The server](server.ts) handles the model request. [Local storage code](db.ts) creates `mongodb_store.json` when needed.
+
+## Scope
+
+The car data is generated in software. Use the dashboard to study the interface and how the signals change together. On-track performance and driver health have not been validated against sensor measurements.
